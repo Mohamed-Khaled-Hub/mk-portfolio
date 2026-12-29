@@ -29,10 +29,9 @@ export const cvSchema = z.object({
     contact: z.object({
         location: z.string(),
         phone: z.string(),
-        email: z.string().email(),
-        linkedin: z.string().url().optional(),
-        github: z.string().url().optional(),
-        portfolio: z.string().url().optional(),
+        email: z.email(),
+        linkedin: z.url().optional(),
+        github: z.url().optional(),
     }),
     availability: z.string().optional(),
     militaryStatus: z.string().optional(),
@@ -49,4 +48,4 @@ export const cvSchema = z.object({
     ),
 })
 
-export type CvData = z.infer<typeof cvSchema>
+export type Cv = z.infer<typeof cvSchema>

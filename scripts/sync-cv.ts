@@ -33,6 +33,7 @@ async function main() {
             '- Keep skills dynamic: map each skill category heading in the CV (e.g., "Programming Languages", "Front-End", "Back-End", "Databases", "Security", "Testing and Tools", "AI") to its array of items, and put "Spoken Languages" into spokenLanguages.',
             '- Normalize broken date ranges into "Month YYYY - Month YYYY" (e.g., "October 2026 - December 2026", "May 2025 - July 2025").',
             '- Preserve exact metrics, URLs, and bullet wording without fabricating facts.',
+            '- Omit the portfolio URL from contact; keep only LinkedIn and GitHub URLs.',
             'CV TEXT:\n' + cvText,
         ].join('\n\n'),
         config: {
