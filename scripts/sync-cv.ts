@@ -1,9 +1,11 @@
-import fs from 'node:fs/promises'
+// Core
 import path from 'node:path'
-import { GoogleGenAI } from '@google/genai'
 import prettier from 'prettier'
-import { extractText } from 'unpdf'
 import { z } from 'zod'
+import fs from 'node:fs/promises'
+import { extractText } from 'unpdf'
+import { GoogleGenAI } from '@google/genai'
+// Cv
 import { cvSchema } from '@/src/data/cv.schema'
 
 const PDF_PATH = path.resolve('public/Mohamed_Khaled_CV.pdf')

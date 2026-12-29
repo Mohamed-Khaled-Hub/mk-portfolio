@@ -1,6 +1,8 @@
+// Core
 import type { Metadata } from 'next'
 import cv from '@/src/data/cv.json'
-import './globals.css'
+// Style
+import '@/src/styles/globals.css'
 
 const shortName = cv.name.split(/\s+/).slice(0, 2).join(' ')
 

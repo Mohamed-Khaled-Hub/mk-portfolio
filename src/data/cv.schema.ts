@@ -1,3 +1,4 @@
+// Core
 import { z } from 'zod'
 
 export const experienceEntrySchema = z.object({
@@ -47,5 +48,3 @@ export const cvSchema = z.object({
         })
     ),
 })
-
-export type Cv = z.infer<typeof cvSchema>

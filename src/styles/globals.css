@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+html {
+    @apply h-full antialiased scroll-smooth;
+}
+
+body {
+    @apply flex min-h-full flex-col bg-neutral-50 text-neutral-900 selection:bg-neutral-900 selection:text-neutral-50 dark:bg-neutral-950 dark:text-neutral-100 dark:selection:bg-neutral-100 dark:selection:text-neutral-950;
+}
+
+main {
+    @apply flex-1;
+}
