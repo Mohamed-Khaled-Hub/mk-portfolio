@@ -1,0 +1,161 @@
+{
+    "name": "Mohamed Khaled Mohamed Gaber",
+    "title": "Full Stack Developer",
+    "contact": {
+        "location": "Alexandria, Egypt",
+        "phone": "+20 127 354 4169",
+        "email": "mohameddkhaled980@gmail.com",
+        "linkedin": "https://linkedin.com/in/mohamed-k-7bb520380",
+        "github": "https://github.com/Mohamed-Khaled-Hub",
+        "portfolio": "https://mohamed-khaled-portfolio-eta.vercel.app"
+    },
+    "availability": "Open to Remote / Relocation",
+    "militaryStatus": "Exempted",
+    "summary": "Full Stack Developer with a B.Sc. in Computer Science from Alexandria University, building web applications with TypeScript, Next.js, React, NestJS, Node.js, and MongoDB. Recent work includes a 13-module clinic management platform, real-time multiplayer backend features using WebSockets and RabbitMQ microservices, and a headless Shopify storefront. Also developed retrieval-augmented generation (RAG) and graph-based applications.",
+    "education": [
+        {
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Alexandria University",
+            "location": "Alexandria, Egypt",
+            "cgpa": "3.09/4.00 (B+)",
+            "faculty": "Faculty of Computing and Data Science",
+            "period": "September 2021 - June 2025"
+        }
+    ],
+    "experience": [
+        {
+            "role": "Backend Developer (Freelance)",
+            "company": "Skru Multiplayer Backend",
+            "location": "Remote",
+            "period": "October 2026 - December 2026",
+            "bullets": [
+                "Implemented transactional audit logging that records user deletions across NestJS microservices, and resolved module dependencies in a system using RabbitMQ and Nginx.",
+                "Restored TIME_SYNC WebSocket rejoining, enabling disconnected players to return to live multiplayer sessions.",
+                "Benchmarked leaderboard snapshots for 300,000 players against MongoDB’s 16 MiB BSON limit and evaluated chunked snapshots and Redis sorted-set restoration."
+            ]
+        },
+        {
+            "role": "Full Stack Developer (Freelance)",
+            "company": "Clinova Clinic Management System",
+            "location": "Remote",
+            "period": "May 2026 - August 2026",
+            "bullets": [
+                "Replaced paper-based workflows with a NestJS, Next.js, TypeScript, and MongoDB clinic platform, leading client meetings and defining a phased 13-module plan.",
+                "Designed and documented (Swagger/OpenAPI) 50+ REST API endpoints and 9 Mongoose schemas, restricting access across 4 user roles with JWT authentication and NestJS Guards (RBAC).",
+                "Built a 25-view Next.js and Tailwind CSS dashboard and resolved client acceptance testing defects."
+            ]
+        },
+        {
+            "role": "AI Data Trainer (Freelance)",
+            "company": "AI Model Training Platforms",
+            "location": "Remote",
+            "period": "November 2025 - April 2026",
+            "bullets": [
+                "Trained and evaluated LLMs on code-generation and general-generation tasks, annotating and quality-reviewing 100+ tasks across multiple AI training platforms."
+            ]
+        },
+        {
+            "role": "Software Developer Intern",
+            "company": "Cyber Guard X",
+            "location": "Alexandria, Egypt",
+            "period": "August 2025 - October 2025",
+            "bullets": [
+                "Automated course booking in Cyber Guard Academy, built with Next.js and TypeScript, using the Calendly API.",
+                "Delivered 10 travel platform features with Node.js, Express.js, MongoDB, and Google OAuth2.",
+                "Collaborated in a 5-developer Agile team on 2 client projects through 10+ reviewed pull requests."
+            ]
+        },
+        {
+            "role": "Front-End Developer (Freelance)",
+            "company": "Whiff E-commerce Store",
+            "location": "Remote",
+            "period": "May 2025 - July 2025",
+            "bullets": [
+                "Launched a mobile-first headless storefront using Next.js, TypeScript, and Shopify Storefront API.",
+                "Improved storefront SEO by rendering pages with Next.js Server Components.",
+                "Eliminated full-page reloads in cart and checkout using React hooks and GraphQL mutations."
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "name": "WatchNext",
+            "description": "Graph-Based Movie Recommendation Platform",
+            "bullets": [
+                "Prevented Cypher injection across 20+ JWT-protected NestJS endpoints using parameterized Neo4j queries.",
+                "Powered movie recommendations in a Next.js app by modeling 4 graph entity types (users, movies, people, and genres), actor-director connections, and user taste relationships."
+            ]
+        },
+        {
+            "name": "FCDS Mentor",
+            "description": "University RAG System",
+            "bullets": [
+                "Engineered a FastAPI, LangChain, and ChromaDB RAG pipeline using cosine similarity search and top-5 retrieval, achieving 98% context retrieval accuracy on a 200-question test set.",
+                "Built a Gemini academic advisor with a Next.js front end, answering queries from 2 university regulation PDFs.",
+                "Targeted notifications by role and academic year by enforcing access control for 2 roles across 4 years."
+            ]
+        }
+    ],
+    "skills": {
+        "Programming Languages": ["TypeScript", "JavaScript", "Python", "SQL"],
+        "Front-End": [
+            "React",
+            "Next.js",
+            "Tailwind CSS",
+            "HTML5",
+            "CSS3",
+            "Responsive Web Design",
+            "Framer Motion"
+        ],
+        "Back-End": [
+            "Node.js",
+            "NestJS",
+            "Express.js",
+            "FastAPI",
+            "RESTful APIs",
+            "GraphQL",
+            "Microservices",
+            "RabbitMQ",
+            "Swagger/OpenAPI",
+            "WebSockets"
+        ],
+        "Databases": [
+            "MongoDB (Mongoose, Transactions)",
+            "PostgreSQL",
+            "MySQL",
+            "SQLite",
+            "Neo4j (Cypher)",
+            "ChromaDB",
+            "Redis"
+        ],
+        "Security": ["JWT", "OAuth2", "Role-Based Access Control (RBAC)"],
+        "Testing and Tools": [
+            "Jest",
+            "Postman",
+            "Docker",
+            "Nginx",
+            "Git",
+            "GitLab",
+            "Vercel"
+        ],
+        "AI": [
+            "LLMs",
+            "Retrieval-Augmented Generation (RAG)",
+            "LangChain",
+            "Gemini API",
+            "Text Embeddings",
+            "Semantic Search",
+            "Prompt Engineering"
+        ]
+    },
+    "spokenLanguages": [
+        {
+            "language": "Arabic",
+            "proficiency": "Native"
+        },
+        {
+            "language": "English",
+            "proficiency": "Upper-Intermediate, B2"
+        }
+    ]
+}
