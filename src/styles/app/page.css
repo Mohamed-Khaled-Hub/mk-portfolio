@@ -2,7 +2,7 @@
 
 @layer components {
     .cv-page {
-        @apply mx-auto max-w-4xl space-y-12 px-6 py-12 text-neutral-900 dark:text-neutral-100;
+        @apply relative mx-auto max-w-4xl space-y-12 px-6 py-12 text-neutral-900 dark:text-neutral-100;
     }
 
     .cv-header {
@@ -37,6 +37,10 @@
         @apply border-b border-neutral-200 pb-2 text-xl font-semibold tracking-tight dark:border-neutral-800;
     }
 
+    .cv-summary {
+        @apply text-sm leading-relaxed text-neutral-700 dark:text-neutral-300;
+    }
+
     .cv-entry {
         @apply space-y-2 py-2;
     }
@@ -57,7 +61,6 @@
         @apply list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300;
     }
 
-    /* Key-value grid for Skills */
     .cv-skills-grid {
         @apply space-y-3;
     }
@@ -78,7 +81,6 @@
         @apply rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200;
     }
 
-    /* Spoken languages */
     .cv-lang-list {
         @apply flex flex-wrap gap-6 text-sm;
     }
