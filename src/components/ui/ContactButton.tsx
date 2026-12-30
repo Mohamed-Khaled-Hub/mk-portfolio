@@ -30,44 +30,39 @@ const iconMap: Record<ContactIconName, IconComponent> = {
 
 export function ContactButton({ item }: ContactButtonProps) {
     const Icon = item.icon ? iconMap[item.icon] : null
+    const icon = Icon && <Icon className='contact-button-icon' />
 
-    const content = (
-        <>
-            {Icon && <Icon className='contact-button-icon' />}
-            <span className='cv-contact-label'>{item.label}:</span>
-            <span className='contact-button-value'>{item.value}</span>
-        </>
-    )
-
-    if (item.kind === 'email') {
+    if (item.kind === 'text') {
         return (
-            <a href={`mailto:${item.value}`} className='contact-button'>
-                {content}
-            </a>
-        )
-    }
-
-    if (item.kind === 'phone') {
-        const sanitized = item.value.replace(/[^+\d]/g, '')
-        return (
-            <a href={`tel:${sanitized}`} className='contact-button'>
-                {content}
-            </a>
-        )
-    }
-
-    if (item.kind === 'url') {
-        return (
-            <a
-                href={item.value}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='contact-button'
+            <span
+                className='contact-info'
+                title={`${item.label}: ${item.value}`}
             >
-                {content}
-            </a>
+                {icon}
+                <span>{item.value}</span>
+            </span>
         )
     }
 
-    return <span className='contact-button'>{content}</span>
+    const href =
+        item.kind === 'email'
+            ? `mailto:${item.value}`
+            : item.kind === 'phone'
+              ? `tel:${item.value.replace(/[^+\d]/g, '')}`
+              : item.value
+
+    return (
+        <a
+            href={href}
+            className='contact-button group'
+            title={item.value}
+            aria-label={`${item.label}: ${item.value}`}
+            {...(item.kind === 'url'
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+        >
+            {icon}
+            <span>{item.label}</span>
+        </a>
+    )
 }

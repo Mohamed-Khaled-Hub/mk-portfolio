@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "cv:sync": "node --env-file=.env.local --import tsx scripts/sync-cv.ts"
+    "cv:sync": "node --env-file=.env.local --import tsx scripts/sync-cv.ts",
+    "docker:build": "docker build -t mk-portfolio .",
+    "docker:watch": "docker compose up --watch"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

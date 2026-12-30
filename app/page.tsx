@@ -1,3 +1,5 @@
+// Core
+import { cacheLife } from 'next/cache'
 // Cv
 import cvJson from '@/src/data/cv.json'
 import { cvSchema } from '@/src/data/cv.schema'
@@ -13,7 +15,14 @@ import '@/src/styles/app/page.css'
 
 const cv: Cv = cvSchema.parse(cvJson)
 
-export default function Home() {
+async function getCurrentYear() {
+    'use cache'
+    cacheLife('days')
+    return new Date().getFullYear()
+}
+
+export default async function Home() {
+    const currentYear = await getCurrentYear()
     const contacts: ContactItem[] = [
         {
             label: 'Location',
@@ -74,6 +83,8 @@ export default function Home() {
               ]
             : []),
     ]
+
+    const footerLinks = contacts.filter((item) => item.kind !== 'text')
 
     return (
         <>
@@ -251,6 +262,19 @@ export default function Home() {
                     </section>
                 </Reveal>
             </main>
+
+            <footer className='cv-footer'>
+                <ul className='cv-footer-links'>
+                    {footerLinks.map((item) => (
+                        <li key={item.label}>
+                            <ContactButton item={item} />
+                        </li>
+                    ))}
+                </ul>
+                <p className='cv-footer-copy'>
+                    © {currentYear} {cv.name}. All rights reserved.
+                </p>
+            </footer>
         </>
     )
 }

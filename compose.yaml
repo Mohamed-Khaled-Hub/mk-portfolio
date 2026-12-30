@@ -1,0 +1,16 @@
+services:
+  web:
+    image: mk-portfolio
+    build: .
+    ports:
+      - '3000:3000'
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules
+            - .next
+            - .git
+            - .env*

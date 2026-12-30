@@ -2,14 +2,18 @@
 
 @layer components {
     .contact-button {
-        @apply inline-flex items-center gap-2 rounded-md border border-neutral-200 bg-neutral-100/80 px-3 py-1.5 text-sm text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-200/70 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-200 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/80;
+        @apply inline-flex items-center gap-2 rounded-full border border-neutral-200/90 bg-white/80 px-3.5 py-2 text-xs font-medium text-neutral-800 shadow-xs backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-white hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-800 dark:focus-visible:outline-neutral-100;
     }
 
     .contact-button-icon {
-        @apply h-3.5 w-3.5 shrink-0 opacity-75;
+        @apply h-4 w-4 shrink-0 text-neutral-500 transition-colors group-hover:text-neutral-900 dark:text-neutral-400 dark:group-hover:text-neutral-100;
     }
 
-    .contact-button-value {
-        @apply truncate;
+    .contact-info {
+        @apply inline-flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400;
+    }
+
+    .contact-info .contact-button-icon {
+        @apply h-3.5 w-3.5;
     }
 }
