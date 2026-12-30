@@ -12,5 +12,6 @@ services:
           ignore:
             - node_modules
             - .next
+            - cache
             - .git
             - .env*
