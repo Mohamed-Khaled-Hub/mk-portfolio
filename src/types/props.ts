@@ -12,3 +12,7 @@ export type RevealProps = PropsWithChildren & {
 export type ContactButtonProps = {
     item: ContactItem
 }
+
+export type SkillChipProps = {
+    label: string
+}

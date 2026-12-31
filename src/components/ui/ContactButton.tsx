@@ -1,35 +1,12 @@
-// Core
-import type { ComponentType } from 'react'
-// Icons
-import {
-    FaCheckDouble,
-    FaEnvelope,
-    FaGithub,
-    FaLinkedin,
-    FaLocationDot,
-    FaPhone,
-    FaShieldHalved,
-} from 'react-icons/fa6'
 // Types
 import type { ContactButtonProps } from '@/src/types/props'
-import type { ContactIconName } from '@/src/types/portfolio'
+// Lib
+import { contactButtonIconMap } from '@/src/lib/contactButtonIcons'
 // Style
 import '@/src/styles/components/ui/ContactButton.css'
 
-type IconComponent = ComponentType<{ className?: string }>
-
-const iconMap: Record<ContactIconName, IconComponent> = {
-    location: FaLocationDot,
-    phone: FaPhone,
-    email: FaEnvelope,
-    linkedin: FaLinkedin,
-    github: FaGithub,
-    availability: FaCheckDouble,
-    military: FaShieldHalved,
-}
-
 export function ContactButton({ item }: ContactButtonProps) {
-    const Icon = item.icon ? iconMap[item.icon] : null
+    const Icon = item.icon ? contactButtonIconMap[item.icon] : null
     const icon = Icon && <Icon className='contact-button-icon' />
 
     if (item.kind === 'text') {

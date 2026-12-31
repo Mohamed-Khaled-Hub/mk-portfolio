@@ -1,82 +1,72 @@
-// Core
-import { cacheLife } from 'next/cache'
-// Cv
-import cvJson from '@/src/data/cv.json'
-import { cvSchema } from '@/src/data/cv.schema'
 // Types
-import type { Cv } from '@/src/types/cv'
 import type { ContactItem } from '@/src/types/portfolio'
+// Lib
+import { homePageCv } from '@/src/lib/homePageCv'
+import { getHomePageCurrentYear } from '@/src/lib/getHomePageCurrentYear'
 // Components
 import { Reveal } from '@/src/components/motion/Reveal'
+import { SkillChip } from '@/src/components/ui/SkillChip'
 import { ContactButton } from '@/src/components/ui/ContactButton'
 import { AmbientBackground } from '@/src/components/motion/AmbientBackground'
 // Style
 import '@/src/styles/app/page.css'
 
-const cv: Cv = cvSchema.parse(cvJson)
-
-async function getCurrentYear() {
-    'use cache'
-    cacheLife('days')
-    return new Date().getFullYear()
-}
-
 export default async function Home() {
-    const currentYear = await getCurrentYear()
+    const currentYear = await getHomePageCurrentYear()
     const contacts: ContactItem[] = [
         {
             label: 'Location',
-            value: cv.contact.location,
+            value: homePageCv.contact.location,
             kind: 'text',
             icon: 'location',
         },
         {
             label: 'Phone',
-            value: cv.contact.phone,
+            value: homePageCv.contact.phone,
             kind: 'phone',
             icon: 'phone',
         },
         {
             label: 'Email',
-            value: cv.contact.email,
+            value: homePageCv.contact.email,
             kind: 'email',
             icon: 'email',
         },
-        ...(cv.contact.linkedin
+        ...(homePageCv.contact.linkedin
             ? [
                   {
                       label: 'LinkedIn',
-                      value: cv.contact.linkedin,
+                      value: homePageCv.contact.linkedin,
                       kind: 'url' as const,
                       icon: 'linkedin' as const,
                   },
               ]
             : []),
-        ...(cv.contact.github
+        ...(homePageCv.contact.github
             ? [
                   {
                       label: 'GitHub',
-                      value: cv.contact.github,
+                      value: homePageCv.contact.github,
                       kind: 'url' as const,
                       icon: 'github' as const,
                   },
               ]
             : []),
-        ...(cv.availability
+        ...(homePageCv.availability
             ? [
                   {
                       label: 'Availability',
-                      value: cv.availability,
+                      value: homePageCv.availability,
                       kind: 'text' as const,
                       icon: 'availability' as const,
                   },
               ]
             : []),
-        ...(cv.militaryStatus
+        ...(homePageCv.militaryStatus
             ? [
                   {
                       label: 'Military Status',
-                      value: cv.militaryStatus,
+                      value: homePageCv.militaryStatus,
                       kind: 'text' as const,
                       icon: 'military' as const,
                   },
@@ -93,8 +83,8 @@ export default async function Home() {
             <main className='cv-page'>
                 <Reveal y={12}>
                     <header className='cv-header'>
-                        <h1 className='cv-name'>{cv.name}</h1>
-                        <p className='cv-title'>{cv.title}</p>
+                        <h1 className='cv-name'>{homePageCv.name}</h1>
+                        <p className='cv-title'>{homePageCv.title}</p>
                         <ul className='cv-contact-list'>
                             {contacts.map((item) => (
                                 <li
@@ -111,14 +101,14 @@ export default async function Home() {
                 <Reveal>
                     <section className='cv-section'>
                         <h2 className='cv-section-title'>Summary</h2>
-                        <p className='cv-summary'>{cv.summary}</p>
+                        <p className='cv-summary'>{homePageCv.summary}</p>
                     </section>
                 </Reveal>
 
                 <Reveal>
                     <section className='cv-section'>
                         <h2 className='cv-section-title'>Education</h2>
-                        {cv.education.map((item, index) => (
+                        {homePageCv.education.map((item, index) => (
                             <Reveal
                                 key={`${item.institution}-${item.period}`}
                                 delay={Math.min(index * 0.05, 0.25)}
@@ -155,7 +145,7 @@ export default async function Home() {
                 <Reveal>
                     <section className='cv-section'>
                         <h2 className='cv-section-title'>Experience</h2>
-                        {cv.experience.map((item, index) => (
+                        {homePageCv.experience.map((item, index) => (
                             <Reveal
                                 key={`${item.company}-${item.role}-${item.period}`}
                                 delay={Math.min(index * 0.05, 0.25)}
@@ -187,7 +177,7 @@ export default async function Home() {
                 <Reveal>
                     <section className='cv-section'>
                         <h2 className='cv-section-title'>Projects</h2>
-                        {cv.projects.map((project, index) => (
+                        {homePageCv.projects.map((project, index) => (
                             <Reveal
                                 key={project.name}
                                 delay={Math.min(index * 0.05, 0.25)}
@@ -215,7 +205,7 @@ export default async function Home() {
                     <section className='cv-section'>
                         <h2 className='cv-section-title'>Skills</h2>
                         <div className='cv-skills-grid'>
-                            {Object.entries(cv.skills).map(
+                            {Object.entries(homePageCv.skills).map(
                                 ([category, items], index) => (
                                     <Reveal
                                         key={category}
@@ -228,11 +218,10 @@ export default async function Home() {
                                             </h3>
                                             <ul className='cv-skill-tags'>
                                                 {items.map((skill) => (
-                                                    <li
-                                                        key={skill}
-                                                        className='cv-skill-tag'
-                                                    >
-                                                        {skill}
+                                                    <li key={skill}>
+                                                        <SkillChip
+                                                            label={skill}
+                                                        />
                                                     </li>
                                                 ))}
                                             </ul>
@@ -248,7 +237,7 @@ export default async function Home() {
                     <section className='cv-section'>
                         <h2 className='cv-section-title'>Spoken Languages</h2>
                         <ul className='cv-lang-list'>
-                            {cv.spokenLanguages.map((lang) => (
+                            {homePageCv.spokenLanguages.map((lang) => (
                                 <li key={lang.language}>
                                     <span className='font-medium'>
                                         {lang.language}
@@ -272,7 +261,7 @@ export default async function Home() {
                     ))}
                 </ul>
                 <p className='cv-footer-copy'>
-                    © {currentYear} {cv.name}. All rights reserved.
+                    © {currentYear} {homePageCv.name}. All rights reserved.
                 </p>
             </footer>
         </>

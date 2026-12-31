@@ -1,0 +1,11 @@
+@reference "../../globals.css";
+
+@layer components {
+    .skill-chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-neutral-200/90 bg-white/80 px-3 py-1.5 text-xs font-medium text-neutral-800 shadow-xs backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-white hover:shadow-sm dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-800;
+    }
+
+    .skill-chip-icon {
+        @apply h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400;
+    }
+}
