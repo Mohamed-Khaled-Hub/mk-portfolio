@@ -1,0 +1,11 @@
+@reference "../../globals.css";
+
+@layer components {
+    .split-word {
+        @apply inline-block whitespace-nowrap;
+    }
+
+    .split-char {
+        @apply inline-block;
+    }
+}

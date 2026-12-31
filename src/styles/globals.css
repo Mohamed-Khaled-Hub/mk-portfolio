@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+@theme inline {
+    --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-content: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-name: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
 html {
     @apply h-full antialiased scroll-smooth;
 }

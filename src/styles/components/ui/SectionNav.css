@@ -1,0 +1,94 @@
+@reference "../../globals.css";
+
+@layer components {
+    .section-nav {
+        @apply sticky top-4 z-30 mx-auto mt-4 flex w-[min(72rem,calc(100%-2rem))] items-center gap-3 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-2 shadow-xs backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-950/75;
+    }
+
+    .section-nav-brand {
+        @apply mr-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-xs font-semibold tracking-wide text-white transition hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-300;
+    }
+
+    .section-nav-list {
+        @apply flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+    }
+
+    .section-nav-link {
+        @apply inline-flex whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium text-neutral-500 transition-all duration-300 ease-out hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100;
+    }
+
+    .section-nav-link-active {
+        @apply text-neutral-950 hover:text-neutral-950 dark:text-white dark:hover:text-white;
+    }
+
+    @media (min-width: 801px) {
+        .section-nav-link-active {
+            text-shadow:
+                0 0 10px rgba(0, 0, 0, 0.12),
+                0 0 18px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .section-nav-link-active {
+                text-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.55),
+                    0 0 18px rgba(255, 255, 255, 0.2);
+            }
+        }
+    }
+
+    .section-nav-dropdown {
+        @apply relative hidden min-w-0 flex-1;
+    }
+
+    .section-nav-dropdown-trigger {
+        @apply flex w-full items-center justify-between gap-3 rounded-full border border-neutral-200/90 bg-white/80 px-4 py-2 text-xs font-medium text-neutral-800 shadow-xs outline-none transition duration-300 hover:border-neutral-400 dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-500;
+    }
+
+    .section-nav-dropdown-arrow {
+        @apply h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-300 ease-out dark:text-neutral-400;
+    }
+
+    .section-nav-dropdown-arrow-open {
+        @apply rotate-180;
+    }
+
+    .section-nav-dropdown-menu {
+        @apply pointer-events-none absolute top-[calc(100%+0.6rem)] right-0 left-0 z-40 origin-top translate-y-2 scale-[0.98] rounded-2xl border border-neutral-200/80 bg-white/95 p-1.5 opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 ease-out dark:border-neutral-800/80 dark:bg-neutral-950/95;
+    }
+
+    .section-nav-dropdown-menu-open {
+        @apply pointer-events-auto translate-y-0 scale-100 opacity-100;
+    }
+
+    .section-nav-dropdown-option {
+        @apply flex w-full items-center rounded-xl px-3 py-2.5 text-left text-xs font-medium text-neutral-600 transition-all duration-200 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/80 dark:hover:text-neutral-100;
+    }
+
+    .section-nav-dropdown-option-active {
+        @apply bg-neutral-100 text-neutral-950 dark:bg-neutral-800/80 dark:text-white;
+        text-shadow: none;
+    }
+
+    .section-nav-download {
+        @apply ml-auto inline-flex shrink-0 items-center rounded-full border border-neutral-200/90 bg-white/80 px-3.5 py-2 text-xs font-medium text-neutral-800 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-white hover:shadow-sm dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-800;
+    }
+
+    @media (max-width: 800px) {
+        .section-nav {
+            @apply w-[min(72rem,calc(100%-1.5rem))] gap-2 rounded-2xl;
+        }
+
+        .section-nav-list {
+            @apply hidden;
+        }
+
+        .section-nav-dropdown {
+            @apply block;
+        }
+
+        .section-nav-download {
+            @apply ml-0 px-3 py-2;
+        }
+    }
+}

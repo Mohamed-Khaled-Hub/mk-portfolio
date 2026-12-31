@@ -2,8 +2,33 @@
 
 @layer components {
     .cv-page {
-        @apply relative mx-auto max-w-4xl space-y-8 px-6 py-12 text-neutral-900 dark:text-neutral-100;
+        @apply relative mx-auto max-w-5xl space-y-20 px-6 pt-10 pb-16 text-neutral-900 dark:text-neutral-100;
     }
+
+    .hero-section {
+        @apply flex min-h-[calc(100vh-8rem)] flex-col justify-center space-y-6 py-10;
+    }
+
+    .hero-name {
+        @apply max-w-4xl text-balance text-5xl font-bold tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl dark:text-neutral-50;
+    }
+
+    .hero-title {
+        @apply max-w-3xl text-xl font-medium tracking-tight text-neutral-600 sm:text-2xl dark:text-neutral-300;
+    }
+
+    .hero-summary {
+        @apply max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400;
+    }
+
+    .hero-actions {
+        @apply flex flex-wrap items-center gap-3 pt-2;
+    }
+
+    .hero-primary-cta {
+        @apply inline-flex items-center rounded-full bg-neutral-900 px-5 py-3 text-sm font-medium text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-300 dark:focus-visible:outline-neutral-100;
+    }
+
 
     .cv-header {
         @apply space-y-3;
@@ -18,7 +43,7 @@
     }
 
     .cv-contact-list {
-        @apply flex flex-wrap items-center gap-x-4 gap-y-3 pt-2;
+        @apply flex flex-wrap items-center gap-x-3 gap-y-3 pt-2;
     }
 
     .cv-contact-item {
@@ -26,15 +51,19 @@
     }
 
     .cv-section {
-        @apply space-y-4;
+        @apply scroll-mt-28 space-y-5;
+    }
+
+    .section-kicker {
+        @apply text-[11px] font-medium tracking-[0.18em] text-neutral-400 uppercase dark:text-neutral-500;
     }
 
     .cv-section-title {
-        @apply border-b border-neutral-200 pb-2 text-xl font-semibold tracking-tight dark:border-neutral-800;
+        @apply border-b border-neutral-200 pb-3 text-2xl font-semibold tracking-tight dark:border-neutral-800;
     }
 
     .cv-summary {
-        @apply text-sm leading-relaxed text-neutral-700 dark:text-neutral-300;
+        @apply max-w-3xl text-sm leading-relaxed text-neutral-700 dark:text-neutral-300;
     }
 
     .cv-entry {
@@ -54,11 +83,11 @@
     }
 
     .cv-bullet-list {
-        @apply list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300;
+        @apply list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300;
     }
 
     .cv-skills-grid {
-        @apply space-y-3;
+        @apply space-y-4;
     }
 
     .cv-skill-row {
@@ -78,7 +107,7 @@
     }
 
     .cv-footer {
-        @apply mx-auto flex max-w-4xl flex-col items-center gap-4 border-t border-neutral-200 px-6 py-8 text-center dark:border-neutral-800;
+        @apply mx-auto flex max-w-5xl flex-col items-center gap-4 border-t border-neutral-200 px-6 py-8 text-center dark:border-neutral-800;
     }
 
     .cv-footer-links {

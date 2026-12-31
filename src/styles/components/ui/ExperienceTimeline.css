@@ -1,0 +1,44 @@
+@reference "../../globals.css";
+
+@layer components {
+    .experience-timeline {
+        @apply relative mt-8 pl-8 sm:pl-10;
+    }
+
+    .experience-timeline-track {
+        @apply absolute top-2 bottom-2 left-0 w-[3px] overflow-hidden rounded-full bg-neutral-200/90 dark:bg-neutral-800;
+    }
+
+    .experience-timeline-progress {
+        @apply h-full w-full origin-top rounded-full bg-gradient-to-b from-neutral-900 via-neutral-500 to-neutral-300 dark:from-neutral-100 dark:via-neutral-400 dark:to-neutral-700;
+        transform: scaleY(0);
+    }
+
+    .experience-timeline-list {
+        @apply space-y-6;
+    }
+
+    .experience-timeline-item {
+        @apply relative;
+    }
+
+    .experience-timeline-card {
+        @apply rounded-2xl border border-neutral-200/80 bg-white/70 p-5 shadow-xs backdrop-blur-sm transition-shadow duration-300 hover:shadow-sm dark:border-neutral-800/80 dark:bg-neutral-900/45;
+    }
+
+    .experience-timeline-header {
+        @apply mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between;
+    }
+
+    .experience-timeline-period {
+        @apply mb-2 inline-flex w-fit rounded-full border border-neutral-200/90 bg-neutral-100/80 px-2.5 py-1 text-[11px] font-medium tracking-wide text-neutral-600 dark:border-neutral-700/80 dark:bg-neutral-800/70 dark:text-neutral-300;
+    }
+
+    .experience-timeline-role {
+        @apply text-lg font-semibold tracking-tight text-neutral-900 dark:text-neutral-100;
+    }
+
+    .experience-timeline-company {
+        @apply mt-1 text-sm text-neutral-500 dark:text-neutral-400;
+    }
+}

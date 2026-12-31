@@ -1,6 +1,8 @@
 // Core
 import type { Metadata } from 'next'
 import cv from '@/src/data/cv.json'
+// Fonts
+import { contentFont, nameFont } from '@/src/fonts'
 // Style
 import '@/src/styles/globals.css'
 
@@ -13,8 +15,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
-        <html lang='en'>
-            <body>{children}</body>
+        <html
+            lang='en'
+            className={`${contentFont.variable} ${nameFont.variable}`}
+        >
+            <body className='font-content'>{children}</body>
         </html>
     )
 }
